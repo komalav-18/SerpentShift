@@ -1,0 +1,321 @@
+
+.app:has(.ss-game) {
+  display: block;
+  width: 100%;
+  min-height: 100vh;
+  padding: 0;
+}
+
+.ss-game {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100dvh;
+  padding: 12px 20px;
+  background: #f1f5f9;
+  color: #172033;
+  font-family: Arial, sans-serif;
+}
+
+.ss-game * {
+  box-sizing: border-box;
+}
+
+.ss-header {
+  max-width: 1400px;
+  margin: 0 auto 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.ss-header h1 {
+  margin: 0;
+  font-size: 25px;
+  color: #172554;
+}
+
+.ss-header span {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.ss-shift {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  background: white;
+  border-radius: 12px;
+  font-size: 14px;
+}
+
+.ss-shift strong {
+  color: #2563eb;
+  font-size: 20px;
+}
+
+.ss-layout {
+  max-width: 1400px;
+  margin: auto;
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr) 300px;
+  gap: 20px;
+  align-items: start;
+}
+
+.ss-board-area {
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.ss-board {
+  position: relative;
+  width: min(
+    100%,
+    calc(100dvh - 100px)
+  );
+  aspect-ratio: 1;
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  grid-template-rows: repeat(10, minmax(0, 1fr));
+  border: 4px solid #1e293b;
+  border-radius: 10px;
+  overflow: hidden;
+  background: white;
+}
+
+.ss-cell {
+  min-width: 0;
+  min-height: 0;
+  border: 1px solid #a5b4c4;
+  padding: 4px;
+  text-align: left;
+  font-size: clamp(9px, 1vw, 14px);
+  font-weight: 700;
+}
+
+.ss-cell:nth-child(odd) {
+  background: #d1fae5;
+}
+
+.ss-cell:nth-child(even) {
+  background: #fef3c7;
+}
+
+.ss-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.ss-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.ss-turn,
+.ss-dice-card,
+.ss-player,
+.ss-shield-card {
+  background: white;
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+}
+
+.ss-turn {
+  text-align: center;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.ss-dice-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.ss-dice {
+  font-size: 65px;
+  line-height: 1.1;
+  color: #1e293b;
+}
+
+.ss-dice-card span {
+  font-size: 13px;
+  color: #64748b;
+}
+
+.ss-roll {
+  width: 100%;
+  border: 0;
+  border-radius: 10px;
+  padding: 14px;
+  background: #2563eb;
+  color: white;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.ss-roll:disabled,
+.ss-shield-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ss-player-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ss-player {
+  border: 2px solid transparent;
+}
+
+.ss-player-1 {
+  border-color: #3b82f6;
+}
+
+.ss-player-2 {
+  border-color: #f43f5e;
+}
+
+.ss-player-heading,
+.ss-player-stats {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.ss-player-heading {
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.ss-player-stats {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.ss-shield-button {
+  width: 100%;
+  border: 0;
+  border-radius: 10px;
+  padding: 12px;
+  background: #7c3aed;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ss-shield-card small {
+  display: block;
+  margin-top: 10px;
+  text-align: center;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+.ss-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12px;
+  text-align: center;
+  color: #475569;
+}
+
+.ss-error {
+  color: #dc2626;
+  font-weight: 600;
+}
+
+
+@media (max-width: 1000px) {
+  .ss-layout {
+    grid-template-columns: minmax(0, 1fr) 240px;
+    gap: 12px;
+  }
+
+  .ss-game {
+    padding: 10px;
+  }
+
+  .ss-sidebar {
+    gap: 8px;
+  }
+
+  .ss-turn,
+  .ss-dice-card,
+  .ss-player,
+  .ss-shield-card {
+    padding: 10px;
+  }
+
+  .ss-dice {
+    font-size: 48px;
+  }
+}
+
+
+@media (max-width: 650px) {
+  .ss-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .ss-board {
+    width: 100%;
+  }
+
+  .ss-header h1 {
+    font-size: 20px;
+  }
+
+  .ss-sidebar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ss-dice-card,
+  .ss-player-list,
+  .ss-shield-card,
+  .ss-legend,
+  .ss-error {
+    grid-column: 1 / -1;
+  }
+
+  .ss-player-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.app:has(.lobby) {
+  width: 100%;
+  min-height: 100vh;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.app:has(.multiplayer-info):not(:has(.ss-game)) {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
